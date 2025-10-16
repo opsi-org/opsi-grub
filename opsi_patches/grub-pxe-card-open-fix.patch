@@ -1,0 +1,12 @@
+diff -urN grub-2.12.orig/grub-core/net/drivers/i386/pc/pxe.c grub-2.12/grub-core/net/drivers/i386/pc/pxe.c
+--- grub-2.12.orig/grub-core/net/drivers/i386/pc/pxe.c	2022-04-20 18:26:07.000000000 +0200
++++ grub-2.12/grub-core/net/drivers/i386/pc/pxe.c	2025-06-25 19:43:20.472308594 +0200
+@@ -289,7 +289,7 @@
+   struct grub_pxe_undi_open *ou;
+   ou = (void *) grub_absolute_pointer (GRUB_MEMORY_MACHINE_SCRATCH_ADDR);
+   grub_memset (ou, 0, sizeof (*ou));
+-  ou->pkt_filter = 4;
++  ou->pkt_filter = 7; // FLTR_DIRECTED (1: Accept "directed" packets) | FLTR_BRDCST (2: Accept broadcast packets) | FLTR_PRMSCS (4: Accept all packets; listen in promiscuous mode)
+   grub_pxe_call (GRUB_PXENV_UNDI_OPEN, ou, pxe_rm_entry);
+
+   if (ou->status)

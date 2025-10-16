@@ -1,0 +1,6 @@
+# === opsi patches ==============================================================
+# core-commands-get-set-efi-vars.patch is broken
+#opsi_patches/core-commands-get-set-efi-vars.patch
+opsi_patches/grub-core-net-tftp-blksize.patch
+opsi_patches/grub-normal-init-page.patch
+opsi_patches/grub-pxe-card-open-fix.patch

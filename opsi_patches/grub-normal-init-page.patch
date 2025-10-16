@@ -1,0 +1,12 @@
+diff -urN grub-2.12.orig/grub-core/normal/main.c grub-2.12/grub-core/normal/main.c
+--- grub-2.12.orig/grub-core/normal/main.c	2025-06-25 19:43:19.030422064 +0200
++++ grub-2.12/grub-core/normal/main.c	2025-06-25 19:43:20.077642490 +0200
+@@ -278,7 +278,7 @@
+ 
+   grub_term_cls (term);
+ 
+-  msg_formatted = grub_xasprintf (_("GNU GRUB  version %s"), PACKAGE_VERSION);
++  msg_formatted = grub_xasprintf ("opsi GRUB  version %s", PACKAGE_VERSION);
+   if (!msg_formatted)
+     return;
+ 

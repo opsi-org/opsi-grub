@@ -1,0 +1,35 @@
+variables:
+  grub_version: "2.12"
+  grub_patchset_version: "61.1"
+
+project:
+  name: opsi-grub
+  version: "{{grub_version}}-{{grub_patchset_version}}"
+  summary: opsi-grub
+  description: GRUB2 build with opsenSUSE patchset and opsi patches
+  homepage: https://www.opsi.org
+  maintainer: uib GmbH <info@uib.de>
+  licenses: AGPL-3.0
+
+pull-binaries:
+  # GRUB 2 source from Debian
+  - server-type: static
+    file-url: http://deb.debian.org/debian/pool/main/g/grub2/grub2_{{grub_version}}.orig.tar.xz
+    extract: false
+    destination: build
+
+  # GRUB 2 patches openSUSE Tumbleweed https://download.opensuse.org/source/tumbleweed/repo/oss/src/
+  - name: opensuse-grub-patches
+    version: "{{grub_version}}.{{grub_patchset_version}}"
+    extract: true
+    architecture: x64
+    destination: build
+    server-type: binaryindex
+
+  # GRUB 2 patches openSUSE Tumbleweed for aarch64 https://download.opensuse.org/ports/aarch64/source/tumbleweed/repo/oss/src/
+  - name: opensuse-grub-patches
+    version: "{{grub_version}}.{{grub_patchset_version}}"
+    extract: true
+    architecture: arm64
+    destination: build
+    server-type: binaryindex

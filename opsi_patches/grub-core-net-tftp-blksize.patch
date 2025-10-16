@@ -1,0 +1,16 @@
+diff --color -urN grub-2.12.orig/grub-core/net/tftp.c grub-2.12/grub-core/net/tftp.c
+--- grub-2.12.orig/grub-core/net/tftp.c	2023-05-16 17:01:40.000000000 +0200
++++ grub-2.12/grub-core/net/tftp.c	2025-06-26 00:14:02.931544547 +0200
+@@ -336,9 +336,9 @@
+   rrqlen += grub_strlen ("blksize") + 1;
+   rrq += grub_strlen ("blksize") + 1;
+ 
+-  grub_strcpy (rrq, "1024");
+-  rrqlen += grub_strlen ("1024") + 1;
+-  rrq += grub_strlen ("1024") + 1;
++  grub_strcpy (rrq, "65464");
++  rrqlen += grub_strlen ("65464") + 1;
++  rrq += grub_strlen ("65464") + 1;
+ 
+   grub_strcpy (rrq, "tsize");
+   rrqlen += grub_strlen ("tsize") + 1;

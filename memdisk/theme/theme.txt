@@ -1,0 +1,50 @@
+# Main options
+title-text: ""
+desktop-image: "background.png"
+desktop-color: "#3f3f3e"
+# terminal-font: "Terminus Regular 14"
+terminal-box: "terminal_box_*.png"
+terminal-left: "5%"
+terminal-top: "8%"
+terminal-width: "75%"
+terminal-height: "95%"
+terminal-border: "0"
+
+# Boot menu
++ boot_menu {
+  left = 5%
+  top = 8%
+  width = 75%
+  height = 70%
+  item_color = "#ffffff"
+  selected_item_color = "#cb1e58"
+  icon_width = 25
+  icon_height = 25
+  item_icon_space = 20
+  item_height = 40
+  item_padding = 2
+  item_spacing = 10
+  selected_item_pixmap_style = "select_*.png"
+}
+
+# Countdown label
++ label {
+  left = 10%
+  top = 90%
+  width = 80%
+  align = "center"
+  id = "__timeout__"
+  text = "Will continue with selected entry in %d seconds"
+  color = "#ffffff"
+}
+
+# Help label
++ label {
+  left = 10%
+  top = 95%
+  width = 80%
+  align = "center"
+  id = "__help__"
+  text = "Press <E> to edit the selected entry, <C> for GRUB commandline"
+  color = "#bbbbbb"
+}
